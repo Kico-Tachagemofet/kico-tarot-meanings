@@ -17,14 +17,19 @@ class PackTests(unittest.TestCase):
         self.pack = reader.MeaningPack(ROOT)
 
     def test_complete_pack_and_distinct_identities(self):
-        self.assertEqual(len(self.pack.cards), 22)
+        self.assertEqual(self.pack.coverage, "partial")
+        self.assertEqual(len(self.pack.cards), 32)
         self.assertTrue(self.pack.cards["atu_11_fortitude"]["title"].startswith("力量"))
         self.assertTrue(self.pack.cards["atu_08_justice"]["title"].startswith("正义"))
+        for w in reader.GROUP_IDS["wands_pips"]:
+            self.assertIn(w, self.pack.cards)
+            self.assertEqual(self.pack.cards[w]["element"], "Fire")
+            self.assertIn("表达不畅", self.pack.cards[w]["text"])
 
     def test_selection_is_deduplicated_and_token_sum_exact(self):
-        ids = ["atu_00_fool", "atu_08_justice", "atu_00_fool"]
+        ids = ["atu_00_fool", "6_wands", "atu_08_justice", "6_wands", "atu_00_fool"]
         selected = self.pack.select(ids)
-        self.assertEqual(list(selected["cards"]), ids[:2])
+        self.assertEqual(list(selected["cards"]), ["atu_00_fool", "6_wands", "atu_08_justice"])
         for encoding, tokens in selected["receipt"]["text_tokens"].items():
             self.assertEqual(tokens, sum(c["tokens"][encoding] for c in selected["cards"].values()))
         self.assertNotIn("text", selected["receipt"])
@@ -52,14 +57,37 @@ class PackTests(unittest.TestCase):
                 reader.MeaningPack(target)
 
     def test_modified_body_fails_checksum(self):
-        self.with_copy(lambda p: (p / "cards/atu_00_fool.md").write_text("changed", encoding="utf-8"))
+        self.with_copy(lambda p: (p / "cards/6_wands.md").write_text("changed", encoding="utf-8"))
 
-    def test_missing_card_fails(self):
+    def test_missing_major_card_fails(self):
         def change(path):
             data = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
             del data["cards"]["atu_00_fool"]
             (path / "manifest.json").write_text(json.dumps(data), encoding="utf-8")
         self.with_copy(change)
+
+    def test_missing_declared_wands_group_card_fails(self):
+        def change(path):
+            data = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+            del data["cards"]["10_wands"]
+            (path / "manifest.json").write_text(json.dumps(data), encoding="utf-8")
+        self.with_copy(change)
+
+    def test_legacy_major_only_v10_manifest_still_supported(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / "v10"
+            shutil.copytree(ROOT / "cards", target / "cards")
+            data = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+            data["pack_id"] = "kico-major-arcana"
+            data["version"] = "1.0.0"
+            data["coverage"] = "major_arcana"
+            data.pop("covered_groups", None)
+            data.pop("pending_groups", None)
+            data["cards"] = {k: v for k, v in data["cards"].items() if k in reader.MAJOR_IDS}
+            (target / "manifest.json").write_text(json.dumps(data), encoding="utf-8")
+            legacy = reader.MeaningPack(target)
+            self.assertEqual(legacy.coverage, "major_arcana")
+            self.assertEqual(len(legacy.cards), 22)
 
     def test_file_escape_fails(self):
         def change(path):

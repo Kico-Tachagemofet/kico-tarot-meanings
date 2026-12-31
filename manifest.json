@@ -1,13 +1,26 @@
 {
   "schema_version": 1,
-  "pack_id": "kico-major-arcana",
-  "version": "1.0.0",
-  "title": "Kico 大阿卡纳牌意",
+  "pack_id": "kico-tarot-meanings",
+  "version": "1.1.0",
+  "title": "Kico 塔罗牌意",
   "author": "Kico",
   "license": "CC-BY-NC-SA-4.0",
   "source_url": "https://github.com/Kico-Tachagemofet/kico-tarot-meanings",
   "language": "zh-CN",
-  "coverage": "major_arcana",
+  "coverage": "partial",
+  "covered_groups": [
+    "major_arcana",
+    "wands_pips"
+  ],
+  "pending_groups": [
+    "wands_courts",
+    "cups_pips",
+    "cups_courts",
+    "swords_pips",
+    "swords_courts",
+    "disks_pips",
+    "disks_courts"
+  ],
   "identity_system": "Book T stable card IDs; never match by number alone",
   "token_count_scope": "UTF-8 card Markdown only, no wrapper or model output",
   "cards": {
@@ -476,6 +489,226 @@
       "tokens": {
         "o200k_base": 376,
         "cl100k_base": 520
+      }
+    },
+    "ace_wands": {
+      "card_id": "ace_wands",
+      "title": "权杖一 Ace of Wands",
+      "version": "0.2",
+      "file": "cards/ace_wands.md",
+      "sha256": "2649de1bb703f2fe94bff8e4ec446328d79a03995e8649fcf77f778b18551a03",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Kether（1，王冠）",
+        "四世界": "Atziluth",
+        "行星": "不适用",
+        "星座": "不适用",
+        "星座守护星": "不适用",
+        "旬星": "不适用"
+      },
+      "tokens": {
+        "o200k_base": 394,
+        "cl100k_base": 572
+      }
+    },
+    "2_wands": {
+      "card_id": "2_wands",
+      "title": "权杖二 Two of Wands",
+      "version": "0.2",
+      "file": "cards/2_wands.md",
+      "sha256": "ce26aa023248ec644351adb66871ba44bc92e5ad9500c8f5035b8e70cde32b67",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Chokmah（2，智慧）",
+        "四世界": "Atziluth",
+        "行星": "火星 Mars",
+        "星座": "白羊座 Aries",
+        "星座守护星": "火星 Mars",
+        "旬星": "白羊座第一旬（0°–10°），火星主管"
+      },
+      "tokens": {
+        "o200k_base": 453,
+        "cl100k_base": 661
+      }
+    },
+    "3_wands": {
+      "card_id": "3_wands",
+      "title": "权杖三 Three of Wands",
+      "version": "0.2",
+      "file": "cards/3_wands.md",
+      "sha256": "f9fb48c89c688a3429b507c2f84691eb0ffbf31531a418f4bc3f0ae000779c22",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Binah（3，理解）",
+        "四世界": "Atziluth",
+        "行星": "太阳 Sun",
+        "星座": "白羊座 Aries",
+        "星座守护星": "火星 Mars",
+        "旬星": "白羊座第二旬（10°–20°），太阳主管"
+      },
+      "tokens": {
+        "o200k_base": 414,
+        "cl100k_base": 603
+      }
+    },
+    "4_wands": {
+      "card_id": "4_wands",
+      "title": "权杖四 Four of Wands",
+      "version": "0.2",
+      "file": "cards/4_wands.md",
+      "sha256": "45f0abf7601b65b44cba8b3114a7c2c72f0b0287a0dc0de4632767b2a3f609cc",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Chesed（4，仁慈）",
+        "四世界": "Atziluth",
+        "行星": "金星 Venus",
+        "星座": "白羊座 Aries",
+        "星座守护星": "火星 Mars",
+        "旬星": "白羊座第三旬（20°–30°），金星主管"
+      },
+      "tokens": {
+        "o200k_base": 457,
+        "cl100k_base": 694
+      }
+    },
+    "5_wands": {
+      "card_id": "5_wands",
+      "title": "权杖五 Five of Wands",
+      "version": "0.2",
+      "file": "cards/5_wands.md",
+      "sha256": "0e0069fc61e66bb182f9a85b06d944b88c13a1d4f7e1de60ce30d004c086a4fc",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Geburah（5，严厉）",
+        "四世界": "Atziluth",
+        "行星": "土星 Saturn",
+        "星座": "狮子座 Leo",
+        "星座守护星": "太阳 Sun",
+        "旬星": "狮子座第一旬（0°–10°），土星主管"
+      },
+      "tokens": {
+        "o200k_base": 597,
+        "cl100k_base": 854
+      }
+    },
+    "6_wands": {
+      "card_id": "6_wands",
+      "title": "权杖六 Six of Wands",
+      "version": "0.1",
+      "file": "cards/6_wands.md",
+      "sha256": "627639dba645c40711fa9ad7e2ff73ee8800e1b77973fab7ea6055a27a296cd3",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Tiphareth（6，美）",
+        "四世界": "Atziluth",
+        "行星": "木星 Jupiter",
+        "星座": "狮子座 Leo",
+        "星座守护星": "太阳 Sun",
+        "旬星": "狮子座第二旬（10°–20°），木星主管"
+      },
+      "tokens": {
+        "o200k_base": 649,
+        "cl100k_base": 938
+      }
+    },
+    "7_wands": {
+      "card_id": "7_wands",
+      "title": "权杖七 Seven of Wands",
+      "version": "0.2",
+      "file": "cards/7_wands.md",
+      "sha256": "8677e1ed19045d7fb16f282ff1061a18a1ec57c6cb0b466f7c211f80b7676424",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Netzach（7，胜利）",
+        "四世界": "Atziluth",
+        "行星": "火星 Mars",
+        "星座": "狮子座 Leo",
+        "星座守护星": "太阳 Sun",
+        "旬星": "狮子座第三旬（20°–30°），火星主管"
+      },
+      "tokens": {
+        "o200k_base": 609,
+        "cl100k_base": 895
+      }
+    },
+    "8_wands": {
+      "card_id": "8_wands",
+      "title": "权杖八 Eight of Wands",
+      "version": "0.2",
+      "file": "cards/8_wands.md",
+      "sha256": "e01962dc3729a3b3b97f214e1e27dedb49d83a9f7a6c902fcb56ac373db564a0",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Hod（8，荣光）",
+        "四世界": "Atziluth",
+        "行星": "水星 Mercury",
+        "星座": "射手座 Sagittarius",
+        "星座守护星": "木星 Jupiter",
+        "旬星": "射手座第一旬（0°–10°），水星主管"
+      },
+      "tokens": {
+        "o200k_base": 582,
+        "cl100k_base": 864
+      }
+    },
+    "9_wands": {
+      "card_id": "9_wands",
+      "title": "权杖九 Nine of Wands",
+      "version": "0.4",
+      "file": "cards/9_wands.md",
+      "sha256": "2ae9ffc23411bdd28674eb588075c5c23d8eb6e7925f743e891cd0ee23944489",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Yesod（9，基础）",
+        "四世界": "Atziluth",
+        "行星": "月亮 Moon",
+        "星座": "射手座 Sagittarius",
+        "星座守护星": "木星 Jupiter",
+        "旬星": "射手座第二旬（10°–20°），月亮主管"
+      },
+      "tokens": {
+        "o200k_base": 511,
+        "cl100k_base": 729
+      }
+    },
+    "10_wands": {
+      "card_id": "10_wands",
+      "title": "权杖十 Ten of Wands",
+      "version": "0.1",
+      "file": "cards/10_wands.md",
+      "sha256": "d4afa71701a16cd27d931e100497944e706867fa8df172c8e3d8898783d62f57",
+      "element": "Fire",
+      "element_zh": "火",
+      "tags": {
+        "元素": "火",
+        "源质": "Malkuth（10，王国）",
+        "四世界": "Atziluth",
+        "行星": "土星 Saturn",
+        "星座": "射手座 Sagittarius",
+        "星座守护星": "木星 Jupiter",
+        "旬星": "射手座第三旬（20°–30°），土星主管"
+      },
+      "tokens": {
+        "o200k_base": 482,
+        "cl100k_base": 693
       }
     }
   }
